@@ -1,0 +1,40 @@
+.venv
+.git
+.vscode
+.github
+.gitattributes
+.claude/
+.mypy_cache
+*_cache/
+__pycache__
+*.py[cod]
+**.egg-info/
+dist/
+mlruns/
+mlflow.db
+state.json
+requirements_linux.txt
+# ultralytics training outputs + experiment runs
+runs/
+# logs, workbooks, and any tarball artifacts (Hafnia/teammate downloads - NOT part of the package)
+*.log
+*.xlsx
+*.tar.gz
+model-*.tar.gz
+outputs-*.tar.gz
+# testbed-only driver
+run_teammates.py
+# the dataset is MOUNTED on Hafnia - never bundle it (also keeps the zip < 2 GB):
+.data/
+# private eval artifacts:
+*_test_gt.json
+*_name_map.csv
+# paper draft + private working notes - not part of a deployable trainer
+*.pdf
+README_prev.md
+README.internal.md
+# don't nest build outputs (a previously built package must never end up inside the next one):
+trainer.zip
+VisionOps_*.zip
+pretrained_models__*_backup/
+.hafniaignore__*_backup

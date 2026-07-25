@@ -1,0 +1,47 @@
+[project]
+name = "trainer-object-detection"
+version = "0.1.0"
+description = "Object detection trainer for the Hafnia Platform"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cyclopts==4.5.1",
+    "hafnia>=0.7.10",
+    "nvidia-ml-py>=13.595.45", # To log GPU metrics in tracker
+    "pytest>=9.0.1",
+    "rfdetr[train,loggers]>=1.6.5",
+    # D-FINE (and future HF-based families) — needed in the package/Docker image,
+    # otherwise the container build succeeds but the run fails with ModuleNotFoundError.
+    "transformers>=5.6.0",
+    "torchvision",
+    "torchmetrics>=1.0",
+    "pycocotools>=2.0",
+    # YOLO11/26 family
+    "ultralytics>=8.3.0",
+    # LW-DETR (vendored under third_party/LW-DETR + src/trainer_lwdetr) runtime deps
+    "timm>=0.9.0",
+    "fairscale>=0.4.13",
+    "scipy>=1.10.0",
+    "cython>=3.0.0",
+    "mlflow",  # trainer_lwdetr.utils installs MLflow metric tracking
+]
+
+# Using hafnia:
+# - As a package with "uv add hafnia==0.4.1". 
+# - As a local editable install "uv add --editable ../hafnia"
+# - As a package from git - in this example the main branch: "uv add git+https://github.com/milestone-hafnia/hafnia.git@main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trainer_object_detection", "src/trainer_lwdetr", "scripts"]
+# third_party/LW-DETR is added to sys.path at runtime (trainer_lwdetr.lwdetr_config) and copied
+# into the image by the Dockerfile's `COPY . .`; it is not a pip-installable package.
+
+
+[tool.ruff]
+extend-include = ["*.ipynb"]
+line-length = 120                                         # This should match the 'line-length' in 'pyproject.toml'
+lint.select = ["C4", "E", "F", "B", "I", "W", "RUF", "Q"]

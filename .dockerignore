@@ -1,0 +1,15 @@
+# Keep the build context small — datasets/experiments are mounted at runtime, not baked in.
+.data/
+.venv/
+.git/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.vscode/
+runs/
+pretrained_models/dfine-medium-coco/.cache/
+yolo26n.pt
+# NOTE: pretrained_models/ is kept (RF-DETR needs the zips). Exclude it only if you
+# package D-FINE/YOLO/LW-DETR exclusively and want a smaller image.

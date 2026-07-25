@@ -1,0 +1,115 @@
+{
+    "name": "scripts/ensemble_eval.py",
+    "cmd": "python scripts/ensemble_eval.py",
+    "json_schema": {
+        "properties": {
+            "models": {
+                "description": "'family:weightfile:alpha,...' — ANCHOR FIRST, then the support detectors (weightfile under pretrained_models/)",
+                "title": "Models",
+                "type": "string"
+            },
+            "eval_split": {
+                "default": "validation",
+                "description": "Labeled split to score on",
+                "title": "Eval Split",
+                "type": "string"
+            },
+            "samples": {
+                "anyOf": [
+                    {
+                        "type": "integer",
+                        "title": "Select 'Integer'"
+                    },
+                    {
+                        "type": "null",
+                        "title": "Select None"
+                    }
+                ],
+                "default": null,
+                "description": "Limit the eval split to N images (smoke test); omit to use the whole split",
+                "title": "Samples"
+            },
+            "iou": {
+                "default": 0.55,
+                "description": "Fusion IoU threshold tau_f for same-class anchor/support matching",
+                "title": "Iou",
+                "type": "number"
+            },
+            "skip_thr": {
+                "default": 0.0,
+                "description": "Optional pre-fusion score floor; 0 disables filtering",
+                "title": "Skip Thr",
+                "type": "number"
+            },
+            "threshold": {
+                "default": 0.0,
+                "description": "Per-model inference threshold; 0 preserves maximum recall",
+                "title": "Threshold",
+                "type": "number"
+            },
+            "unique_conf_scale": {
+                "default": 0.97,
+                "description": "CHR confidence scale gamma_k for unmatched support boxes",
+                "title": "Unique Conf Scale",
+                "type": "number"
+            },
+            "agreement_bonus": {
+                "default": 0.03,
+                "description": "Agreement bonus lambda, applied per ADDITIONAL agreeing detector",
+                "title": "Agreement Bonus",
+                "type": "number"
+            },
+            "max_boxes_per_image": {
+                "default": 300,
+                "description": "Final detection budget K per image",
+                "title": "Max Boxes Per Image",
+                "type": "integer"
+            },
+            "add_unique_support_boxes": {
+                "default": true,
+                "description": "Enable Complementary Hypothesis Recovery (§3.8); false drops all unmatched support boxes",
+                "title": "Add Unique Support Boxes",
+                "type": "boolean"
+            },
+            "project_name": {
+                "default": "ensemble-eval",
+                "description": "Hafnia project/run name",
+                "title": "Project Name",
+                "type": "string"
+            },
+            "dataset_path": {
+                "anyOf": [
+                    {
+                        "type": "string",
+                        "title": "Select 'String'"
+                    },
+                    {
+                        "type": "null",
+                        "title": "Select None"
+                    }
+                ],
+                "default": null,
+                "description": "Local native HafniaDataset dir to eval on (e.g. .data/datasets/visionops-custom-hidden). Ignored on the platform (mounted dataset is used). Omit -> eccv-cross-city locally.",
+                "title": "Dataset Path"
+            },
+            "save_predictions": {
+                "default": false,
+                "description": "Also write the fused (+ per-model) predictions to the experiment artifacts as COCO JSON. Works even when the split has no GT (e.g. hidden test) - it just skips scoring.",
+                "title": "Save Predictions",
+                "type": "boolean"
+            }
+        },
+        "required": [
+            "models"
+        ],
+        "title": "mainArgs",
+        "type": "object",
+        "positional_args": []
+    },
+    "case_conversion": "kebab",
+    "parameter_prefix": "--",
+    "nested_parameter_handling": "dot",
+    "assignment_separator": "space",
+    "bool_handling": "flag-negation",
+    "order": 1
+}

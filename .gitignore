@@ -1,0 +1,69 @@
+# --- Large artifacts: NEVER commit (GitHub hard-limits files at 100 MB) ---
+# Dataset (~1.2 GB) — mounted at runtime on Hafnia, downloaded separately elsewhere.
+.data/
+# Pretrained weights (~1.4 GB; lwdetr-best.zip alone is 1.28 GB).
+# Publish these as GitHub Release assets instead — see README.
+pretrained_models/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# --- Build / packaging outputs ---
+dist/
+build/
+*.egg-info/
+trainer.zip
+VisionOps_Object-Detection_*.zip
+VisionOps_hafnia_*.zip
+VisionOps_Ensemble.zip
+model-*.tar.gz
+outputs-*.tar.gz
+*.tar.gz
+pretrained_models__*_backup/
+.hafniaignore__*_backup
+
+# --- Training / experiment outputs ---
+runs/
+outputs/
+mlruns/
+mlflow.db
+state.json
+*.log
+
+# --- Private eval artifacts (do not publish) ---
+*_test_gt.json
+*_name_map.csv
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*_cache/
+
+# --- Editors / OS / agents ---
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+
+# --- Local-only ---
+requirements_linux.txt
+run_teammates.py
+*.xlsx
+# Full working notes: HPC hostnames, MobaXterm/Drive paths, the team submission folder.
+# The public README.md is the trimmed version of this.
+README.internal.md
+README_prev.md
+
+# --- Paper draft (UNDER REVIEW) ---
+# Methods.pdf is an anonymous ECCV 2026 submission. Publishing it in a public repo
+# during double-blind review can breach the anonymity policy. Remove this line only
+# after the paper is accepted/public, and check the venue's policy first.
+Methods.pdf
+*.pdf
